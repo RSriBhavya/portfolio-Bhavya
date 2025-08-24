@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sri Bhavya Relangi | Portfolio</title>
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #7209b7;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --text: #2b2d42;
+      --text-light: #6c757d;
+      --success: #4cc9f0;
+      --bg-gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    .dark-mode {
+      --primary: #4cc9f0;
+      --secondary: #4895ef;
+      --accent: #560bad;
+      --light: #121212;
+      --dark: #f8f9fa;
+      --text: #e9ecef;
+      --text-light: #adb5bd;
+      --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+      transition: var(--transition);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to top, var(--light), transparent);
+      z-index: 1;
+    }
+    
+    header .overlay {
+      max-width: 800px;
+      padding: 2rem;
+      z-index: 2;
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #fff, #4cc9f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    header p {
+      margin: 0.5rem 0 2rem;
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+    
+    .scroll-down {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) translateX(-50%);
+      }
+      40% {
+        transform: translateY(-20px) translateX(-50%);
+      }
+      60% {
+        transform: translateY(-10px) translateX(-50%);
+      }
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(33, 37, 41, 0.95);
+      backdrop-filter: blur(10px);
+      color: white;
+      text-align: center;
+      padding: 1.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    nav a {
+      color: white;
+      margin: 0 1.2rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      font-size: 1.1rem;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    .dark-btn {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      border-radius: 50px;
+      margin-left: 1.5rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .dark-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+    
+    section h2 {
+      position: relative;
+      padding-bottom: 0.8rem;
+      margin-bottom: 2.5rem;
+      color: var(--primary);
+      font-size: 2.5rem;
+      text-align: center;
+    }
+    
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    li {
+      margin-bottom: 1.5rem;
+      background: var(--light);
+      padding: 1.8rem;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      border-left: 5px solid var(--primary);
+    }
+    
+    li:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    a:hover {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    
+    a i {
+      font-size: 0.9rem;
+    }
+
+    /* About Section */
+    #about {
+      text-align: center;
+      max-width: 800px;
+    }
+    
+    #about p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--text-light);
+    }
+
+    /* Skills Section */
+    #skills {
+      position: relative;
+    }
+    
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    
+    .skill-category {
+      background: var(--light);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      text-align: center;
+    }
+    
+    .skill-category:hover {
+      transform: translateY(-5px);
+    }
+    
+    .skill-category h3 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .skill-category h3 i {
+      font-size: 1.5rem;
+    }
+    
+    .skill-category p {
+      color: var(--text-light);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 5rem;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .social-links a {
+      color: white;
+      font-size: 1.8rem;
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.1);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .social-links a:hover {
+      color: var(--primary);
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.8rem;
+      }
+      
+      header p {
+        font-size: 1.2rem;
+      }
+      
+      nav a {
+        margin: 0 0.5rem;
+        font-size: 0.9rem;
+      }
+      
+      section {
+        margin: 4rem auto;
+      }
+      
+      section h2 {
+        font-size: 2rem;
+      }
+      
+      .skills-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .dark-btn {
+        padding: 0.5rem 1rem;
+        margin-left: 1rem;
+      }
+    }
+
+    /* Animations and Utilities */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .text-accent {
+      color: var(--accent);
+    }
+    
+    .highlight {
+      background: linear-gradient(120deg, rgba(67, 97, 238, 0.15) 0%, rgba(67, 97, 238, 0) 100%);
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      color: white;
+    }
+    
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    
+    .tag {
+      background: var(--light);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(67, 97, 238, 0.1);
+    }
+    
+    .tag:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Header -->
+  <header data-aos="zoom-in">
+    <div class="overlay">
+      <h1>Sri Bhavya Relangi</h1>
+      <p id="typewriter"></p>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+    <a href="#about" class="scroll-down">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </header>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#hackathons">Hackathons</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#community">Community</a>
+    <a href="#contact">Contact</a>
+    <button class="dark-btn" onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Dark Mode</button>
+  </nav>
+
+  <!-- About -->
+  <section id="about" data-aos="fade-up">
+    <h2>About Me</h2>
+    <p>
+      I am a Computer Science undergraduate with experience in building scalable web applications using the <span class="highlight">MERN stack</span> and <span class="highlight">Python</span>. 
+      I have a strong foundation in <span class="text-accent">AI/ML concepts</span> and enjoy solving real-world problems through code. 
+      Passionate about teamwork, innovation, and continuous learning.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" data-aos="fade-right">
+    <h2>Projects</h2>
+    <ul>
+      <li>
+        <strong>FocusForge:</strong> Productivity app with real-time Pomodoro, chat, and media sync. 
+        [<a href="#"><i class="fas fa-external-link-alt"></i>View Repo</a>]
+      </li>
+      <li>
+        <strong>WriteSpace:</strong> Writing platform with peer feedback and prompt generation. 
+        [<a href="#"><i class="fas fa-external-link-alt"></i>View Repo</a>]
+      </li>
+      <li>
+        <strong>Recipe Sharing Platform:</strong> MERN-based app for browsing and managing recipes. 
+        [<a href="#"><i class="fas fa-external-link-alt"></i>View Repo</a>]
+      </li>
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" data-aos="fade-left">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill-category">
+        <h3><i class="fas fa-code"></i> Technical</h3>
+        <div class="tag-cloud">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">React</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Express.js</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-users"></i> Soft Skills</h3>
+        <div class="tag-cloud">
+          <span class="tag">Teamwork</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Problem-Solving</span>
+          <span class="tag">Adaptability</span>
+          <span class="tag">Leadership</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-language"></i> Languages</h3>
+        <div class="tag-cloud">
+          <span class="tag">English</span>
+          <span class="tag">Telugu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" data-aos="fade-up">
+    <h2>Certifications</h2>
+    <ul>
+      <li><i class="fas fa-certificate text-accent"></i> AI-ML Virtual Internship – Google</li>
+      <li><i class="fas fa-certificate text-accent"></i> AI-ML: Fundamentals and Applications – IIPE</li>
+      <li><i class="fas fa-certificate text-accent"></i> Building Web Applications using MERN – EY & AICTE</li>
+      <li><i class="fas fa-certificate text-accent"></i> MERN Stack Beginner – ExcelR</li>
+    </ul>
+  </section>
+
+  <!-- Hackathons & Leadership -->
+  <section id="hackathons" data-aos="fade-up">
+    <h2>Hackathons & Leadership</h2>
+    <ul>
+      <li>
+        <strong><i class="fas fa-trophy text-accent"></i> Secretary – Mathematical Sciences Club:</strong> 
+        Organized Math Day, Science Day, and guest lectures to boost student participation in applied mathematics.
+      </li>
+      <li>
+        <strong><i class="fas fa-trophy text-accent"></i> Build Bharath through AI – National Hackathon:</strong> 
+        Collaborated on an AI-based solution at Andhra University, focusing on real-world societal challenges.
+      </li>
+      <li>
+        <strong><i class="fas fa-trophy text-accent"></i> Smart India Hackathon:</strong> 
+        Designed an AI-based solution addressing real-world problems, gaining experience in ideation and rapid prototyping.
+      </li>
+    </ul>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" data-aos="fade-right">
+    <h2>Achievements</h2>
+    <ul>
+      <li><i class="fas fa-award text-accent"></i> Awarded top performance in the AI-ML Virtual Internship for demonstrating applied ML solutions.</li>
+      <li><i class="fas fa-award text-accent"></i> Selected to participate in national-level hackathons, including Build Bharath through AI & Smart India Hackathon.</li>
+      <li><i class="fas fa-award text-accent"></i> Recognized for consistent academic excellence in Computer Science coursework.</li>
+    </ul>
+  </section>
+
+  <!-- Community Involvement -->
+  <section id="community" data-aos="fade-left">
+    <h2>Community Involvement</h2>
+    <ul>
+      <li><i class="fas fa-hands-helping text-accent"></i> Actively mentored juniors in MERN stack fundamentals and project building.</li>
+      <li><i class="fas fa-hands-helping text-accent"></i> Coordinated guest lectures & tech events through Mathematical Sciences Club, boosting student engagement.</li>
+      <li><i class="fas fa-hands-helping text-accent"></i> Volunteered in college cultural and technical fests, managing event logistics and peer coordination.</li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" data-aos="fade-up">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:sribhavyarelangi@gmail.com"><i class="fas fa-envelope"></i> sribhavyarelangi@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/RSriBhavya"><i class="fab fa-github"></i> github.com/RSriBhavya</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/sri-bhavya-relangi-2b9209302/"><i class="fab fa-linkedin"></i> linkedin.com/in/sri-bhavya-relangi</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="mailto:sribhavyarelangi@gmail.com"><i class="fas fa-envelope"></i></a>
+      <a href="https://github.com/RSriBhavya"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/sri-bhavya-relangi-2b9209302/"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <p>© <span id="year"></span> Sri Bhavya Relangi. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Typewriter
+    const text = "Full-Stack Developer | Python Enthusiast | AI/ML Explorer";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+      }
+    }
+    
+    // Initialize animations and effects
+    window.onload = () => {
+      typeWriter();
+      AOS.init({ 
+        duration: 1000,
+        once: true,
+        offset: 100
+      });
+      
+      // Add scroll reveal effect for elements
+      const fadeElems = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      fadeElems.forEach(elem => {
+        observer.observe(elem);
+      });
+    };
+
+    // Dark Mode
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const btn = document.querySelector('.dark-btn');
+      if (document.body.classList.contains("dark-mode")) {
+        btn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        btn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+        localStorage.setItem('darkMode', 'disabled');
+      }
+    }
+
+    // Check for saved dark mode preference
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add("dark-mode");
+      document.querySelector('.dark-btn').innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+    }
+
+    // Auto year
+    document.getElementById("year").textContent = new Date().getFullYear();
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a, .scroll-down, .btn').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId.startsWith('#')) {
+          const targetElement = document.querySelector(targetId);
+          window.scrollTo({
+            top: targetElement.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        } else {
+          window.location.href = targetId;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
